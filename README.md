@@ -12,7 +12,7 @@ Whisper and Qwen run locally on your Mac. Audio and transcripts stay on your dev
 
 Requires macOS 13+, Homebrew, Chrome or Dia, and 8 GB of free space.
 
-1. Download [Fon 0.2.0 for macOS](https://github.com/ubahwin/fon/releases/download/v0.2.0/Fon-0.2.0-macos.zip), unzip it, and run `Install Fon.command`. The installer downloads the models.
+1. Open [Releases](https://github.com/ubahwin/fon/releases) and download the `Fon-*-macos.zip` file from the latest release. Unzip it and run `Install Fon.command` to download the models and install Fon.
 2. Open `chrome://extensions`, enable **Developer mode**, and use **Load unpacked** to select `~/Library/Application Support/Fon/app/apps/extension/dist`.
 3. Launch `~/Applications/Fon.app` and keep Terminal open.
 4. Set your name in **Settings (Настройки)**. On the meeting tab, click **Listen to this tab (Слушать эту вкладку)**.
