@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Фон — детали созвона</title>
+    <link rel="stylesheet" href="./index.css" />
+  </head>
+  <body>
+    <main>
+      <header class="topbar">
+        <div class="brand">
+          <img src="../assets/icon-64.png" alt="" width="42" height="42" />
+          <div><h1>Фон</h1><p>Детали и управление созвоном</p></div>
+        </div>
+        <span id="phase" class="badge">Не слушает</span>
+      </header>
+
+      <nav class="tabs" aria-label="Разделы">
+        <a href="#history">История эпизодов</a>
+        <a href="#settings">Настройки</a>
+      </nav>
+
+      <div id="error" class="error" hidden></div>
+
+      <div class="layout" id="details">
+        <div class="main-column">
+          <section class="card session-card">
+            <div>
+              <p class="eyebrow">Вкладка</p>
+              <h2 id="tab-title">Созвон не выбран</h2>
+              <p id="session-id" class="hint">Сессия ещё не запускалась</p>
+            </div>
+            <div class="session-actions">
+              <button id="focus" class="primary" hidden>Открыть созвон</button>
+              <button id="stop" class="secondary" hidden>Остановить</button>
+            </div>
+            <dl class="status-grid">
+              <div><dt>Аудио</dt><dd id="duration">0:00</dd></div>
+              <div><dt>Whisper</dt><dd id="asr">Не готов</dd></div>
+              <div><dt>Локальная LLM</dt><dd id="llm">Недоступна</dd></div>
+              <div><dt>Текст</dt><dd id="retention">Сохраняется локально</dd></div>
+            </dl>
+            <p id="asr-error" class="hint warning" hidden></p>
+          </section>
+
+          <section class="card history-card" id="history">
+            <div class="section-heading"><div><h2>История эпизодов</h2><p class="hint">Контекст, вопросы и LLM-выжимки последних 30 обращений.</p></div><span id="history-count">0</span></div>
+            <p id="history-empty" class="hint">Здесь сохранятся карточки обращений, включая скрытые.</p>
+            <div id="history-list" class="history-list" tabindex="0" aria-label="История эпизодов"></div>
+            <p id="history-action-status" class="hint" role="status" hidden></p>
+          </section>
+
+          <section class="card">
+            <div class="section-heading"><h2>Последние фразы</h2><span id="transcript-count">0</span></div>
+            <p id="transcript-empty" class="hint">Финальные и промежуточные фразы появятся здесь.</p>
+            <ol id="transcript-list" class="transcript-list"></ol>
+          </section>
+
+          <section class="card export-card">
+            <div><h2>Экспорт и данные</h2><p class="hint">Полный Markdown-файл текущей или последней сессии. Удаление доступно после остановки.</p></div>
+            <div class="export-actions">
+              <button id="export" class="primary">Скачать Markdown</button>
+              <button id="delete-session" class="secondary">Удалить данные сессии</button>
+            </div>
+            <p id="export-status" class="hint" role="status" hidden></p>
+          </section>
+        </div>
+
+      </div>
+
+      <section class="card settings-card" id="settings">
+        <div class="section-heading"><div><h2>Настройки</h2><p class="hint">Триггеры, тайминги и сохранение применяются к следующей сессии. Громкость — сразу.</p></div></div>
+        <div class="notification-test">
+          <div><strong>Системные уведомления</strong><p class="hint">Две независимые проверки без созвона, ASR и LLM. Для Dia важно разрешение уведомлений именно в настройках macOS.</p></div>
+          <div class="notification-test-actions">
+            <button id="notification-test" type="button" class="secondary">Проверить Chromium API</button>
+            <button id="notification-web-test" type="button" class="secondary">Проверить Web API</button>
+          </div>
+        </div>
+        <p id="notification-test-status" class="hint" role="status" hidden></p>
+        <form id="settings-form">
+          <div class="form-grid">
+            <label>Имя пользователя<input id="user-name" name="userName" maxlength="80" required /></label>
+            <label>Громкость по умолчанию <output id="default-volume-value">0%</output><input id="default-volume" type="range" min="0" max="100" step="1" /></label>
+            <label class="wide">Имена и aliases<textarea id="strong-triggers" rows="4" placeholder="Каждый вариант с новой строки"></textarea><small>Точные слова и формы обращения, по которым нужен звуковой сигнал.</small></label>
+            <label class="wide">Доменные слова<textarea id="domain-triggers" rows="3"></textarea><small>Например: iOS, айос, ай оэс. Такие эпизоды открываются без звука.</small></label>
+            <label class="wide">Исправления ASR<textarea id="asr-corrections" rows="5" placeholder="айос => iOS"></textarea><small>Одна пара на строку: «ошибочный вариант => правильный текст». Замены применяются только к целым словам и фразам.</small></label>
+            <label>Cooldown имени, секунды<input id="strong-cooldown" type="number" min="0" max="3600" required /></label>
+            <label>Cooldown темы, секунды<input id="domain-cooldown" type="number" min="0" max="3600" required /></label>
+            <label>Длина эпизода, секунды<input id="episode-default" type="number" min="3" max="120" required /></label>
+            <label>Максимум эпизода, секунды<input id="episode-hard-cap" type="number" min="5" max="300" required /></label>
+          </div>
+          <label class="checkbox"><input id="save-transcript" type="checkbox" /><span>Сохранять транскрипт локально</span></label>
+          <p class="hint">Исходное аудио этой настройкой не включается. Debug WAV остаётся только в конфигурации разработки.</p>
+          <button type="submit" class="primary save-button">Сохранить настройки</button>
+          <p id="settings-status" class="hint" role="status" hidden></p>
+        </form>
+      </section>
+
+      <footer>v0.2.0</footer>
+    </main>
+    <script type="module" src="./index.js"></script>
+  </body>
+</html>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>CFBundleDisplayName</key><string>Фон</string>
+  <key>CFBundleName</key><string>Fon</string>
+  <key>CFBundleIdentifier</key><string>local.fon.assistant</string>
+  <key>CFBundleVersion</key><string>@FON_VERSION@</string>
+  <key>CFBundleShortVersionString</key><string>@FON_VERSION@</string>
+  <key>CFBundlePackageType</key><string>APPL</string>
+  <key>CFBundleExecutable</key><string>Fon</string>
+  <key>CFBundleIconFile</key><string>Fon</string>
+  <key>LSMinimumSystemVersion</key><string>13.0</string>
+  <key>NSHighResolutionCapable</key><true/>
+</dict>
+</plist>

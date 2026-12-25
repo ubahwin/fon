@@ -1,0 +1,19 @@
+{
+  "name": "fon-extension",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
+    "build": "tsc -p tsconfig.json && node scripts/copy-assets.mjs",
+    "test": "vitest run",
+    "test:browser": "npm run build && playwright test",
+    "debug": "npm run build && node scripts/debug-server.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/chrome": "latest",
+    "typescript": "^5.7.2",
+    "vitest": "^5.1.2"
+  }
+}

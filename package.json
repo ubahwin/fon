@@ -1,0 +1,26 @@
+{
+  "name": "fon",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Локальный ассистент для фонового прослушивания созвонов",
+  "scripts": {
+    "setup": "python3 scripts/setup_dev.py && python3 -m venv .venv && .venv/bin/python -m pip install -e './services/orchestrator[dev]' && npm --prefix apps/extension install && python3 scripts/setup_asr.py && python3 scripts/setup_llm.py",
+    "dev": ".venv/bin/python scripts/run_service.py",
+    "build": "npm --prefix apps/extension run build",
+    "test": "npm --prefix apps/extension test && npm --prefix apps/extension run test:browser && .venv/bin/pytest services/orchestrator/tests",
+    "debug": "npm --prefix apps/extension run debug",
+    "smoke": ".venv/bin/python scripts/smoke_session.py",
+    "smoke:llm": ".venv/bin/python scripts/smoke_llm.py",
+    "soak": ".venv/bin/python scripts/soak_session.py",
+    "version:check": "python3 scripts/version.py check",
+    "version:set": "python3 scripts/version.py set",
+    "release": "python3 scripts/build_release.py",
+    "release:fast": "python3 scripts/build_release.py --skip-tests",
+    "setup:asr:turbo": "python3 scripts/setup_asr.py --model turbo",
+    "setup:asr:small": "python3 scripts/setup_asr.py --model small",
+    "setup:asr:large": "python3 scripts/setup_asr.py --model large",
+    "setup:llm:3b": "python3 scripts/setup_llm.py --model 3b",
+    "setup:llm:7b": "python3 scripts/setup_llm.py --model 7b",
+    "clean": "npm --prefix apps/extension run clean"
+  }
+}

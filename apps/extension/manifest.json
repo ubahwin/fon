@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "Фон",
+  "short_name": "Фон",
+  "version": "0.2.0",
+  "description": "Слушает выбранную вкладку созвона локально и зовёт, когда вы нужны.",
+  "permissions": [
+    "activeTab",
+    "tabCapture",
+    "tabs",
+    "storage",
+    "notifications",
+    "offscreen",
+    "scripting"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1/*"
+  ],
+  "background": {
+    "service_worker": "background/index.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Фон — прослушивание созвона",
+    "default_popup": "popup/index.html",
+    "default_icon": {
+      "32": "assets/icon-32.png",
+      "128": "assets/icon-128.png"
+    }
+  },
+  "icons": {
+    "32": "assets/icon-32.png",
+    "64": "assets/icon-64.png",
+    "128": "assets/icon-128.png"
+  }
+}

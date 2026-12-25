@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Фон — стенд расширения</title>
+    <link rel="stylesheet" href="/harness/harness.css" />
+  </head>
+  <body>
+    <header>
+      <div>
+        <p class="eyebrow">Изолированная отладка · без Python и реального созвона</p>
+        <h1>Стенд расширения «Фон»</h1>
+        <p>Здесь выполняются настоящие файлы из <code>dist</code>. Chrome API, вкладка и WebSocket-сервис заменены управляемыми двойниками.</p>
+      </div>
+      <div class="header-actions">
+        <label>Сценарий сервиса
+          <select id="scenario">
+            <option value="online">Работает и подтверждает</option>
+            <option value="health-offline">Health-check недоступен</option>
+            <option value="ws-offline">WebSocket недоступен</option>
+            <option value="server-error">Ошибка после session.start</option>
+            <option value="no-accept">Нет session.accepted</option>
+          </select>
+        </label>
+        <button id="reset" class="secondary">Перезапустить стенд</button>
+      </div>
+    </header>
+
+    <section class="status-strip">
+      <span id="component-status">Загрузка компонентов…</span>
+      <span>Сессий: <strong id="session-count">0</strong></span>
+      <span>PCM-кадров: <strong id="pcm-count">0</strong></span>
+      <span>Принято сервисом: <strong id="pcm-bytes">0 Б</strong></span>
+      <span>Последний RMS: <strong id="pcm-rms">—</strong></span>
+    </section>
+
+    <main>
+      <section class="panel popup-panel">
+        <div class="panel-heading">
+          <div><p class="eyebrow">1 · настоящий UI</p><h2>Popup</h2></div>
+          <span class="pill">кликайте как в Chrome</span>
+        </div>
+        <iframe id="popup-frame" title="Настоящий popup расширения"></iframe>
+      </section>
+
+      <section class="panel controls-panel">
+        <div class="panel-heading"><div><p class="eyebrow">2 · отдельные входы</p><h2>Команды без popup</h2></div></div>
+        <div class="control-group">
+          <h3>Background</h3>
+          <button data-command="start">session.start</button>
+          <button data-command="state">session.getState</button>
+          <button data-command="stop">session.stop</button>
+          <button data-command="focus">meeting.focus</button>
+          <button id="tab-removed" class="secondary">Событие: вкладка закрыта</button>
+          <button id="tab-navigated" class="secondary">Событие: смена адреса</button>
+        </div>
+        <div class="control-group">
+          <h3>Offscreen напрямую</h3>
+          <button id="offscreen-start">offscreen.start</button>
+          <button id="offscreen-stop">offscreen.stop</button>
+          <button id="offscreen-volume">Громкость 35%</button>
+          <button id="offscreen-status">offscreen.status</button>
+        </div>
+        <div class="control-group">
+          <h3>Ответы сервиса</h3>
+          <button id="server-stats">Отправить session.stats</button>
+          <button id="server-transcript">Отправить transcript.final</button>
+          <button id="server-alert">Отправить alert.preview</button>
+          <button id="server-summary">Отправить LLM-выжимку</button>
+          <button id="server-domain">Отправить доменную тему</button>
+          <button id="server-error" class="danger">Отправить session.error</button>
+        </div>
+        <div class="control-group state-group">
+          <h3>Последнее ExtensionState</h3>
+          <pre id="state">{}</pre>
+        </div>
+      </section>
+
+      <section class="panel log-panel">
+        <div class="panel-heading">
+          <div><p class="eyebrow">3 · наблюдаемый обмен</p><h2>Журнал</h2></div>
+          <div class="log-actions">
+            <select id="filter">
+              <option value="all">Все события</option>
+              <option value="json">JSON и ответы</option>
+              <option value="pcm">PCM</option>
+              <option value="state">Состояние</option>
+              <option value="error">Ошибки</option>
+            </select>
+            <button id="clear-log" class="secondary">Очистить</button>
+          </div>
+        </div>
+        <div id="log" class="log" aria-live="polite"></div>
+      </section>
+
+      <section class="panel details-panel">
+        <div class="panel-heading">
+          <div><p class="eyebrow">4 · настоящая страница деталей</p><h2>Детали, история и настройки</h2></div>
+          <span class="pill">общее состояние с popup</span>
+        </div>
+        <iframe id="details-frame" title="Настоящая страница деталей расширения"></iframe>
+      </section>
+    </main>
+
+    <iframe id="background-frame" title="Background service worker host" hidden></iframe>
+    <iframe id="offscreen-frame" title="Offscreen audio host" hidden></iframe>
+    <script src="/harness/harness.js"></script>
+  </body>
+</html>

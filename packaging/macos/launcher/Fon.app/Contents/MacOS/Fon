@@ -1,0 +1,32 @@
+#!/bin/bash
+set -euo pipefail
+
+FON_HOME="$HOME/Library/Application Support/Fon"
+FON_PYTHON="$FON_HOME/.venv/bin/python"
+FON_APP="$FON_HOME/app"
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+BUNDLE_ROOT="$(cd "$SCRIPT_DIR/../../../.." && pwd)"
+
+if [[ ! -x "$FON_PYTHON" || ! -f "$FON_APP/scripts/run_service.py" ]]; then
+  if [[ -f "$BUNDLE_ROOT/Install Fon.command" ]]; then
+    /usr/bin/open "$BUNDLE_ROOT/Install Fon.command"
+    /usr/bin/osascript -e 'display dialog "Фон ещё не установлен. Запущен Install Fon.command: дождитесь сообщения об успешной установке, затем загрузите открывшуюся папку dist." buttons {"OK"} default button "OK" with icon caution'
+    exit 0
+  fi
+  /usr/bin/osascript -e 'display dialog "Фон ещё не установлен. Сначала откройте Install Fon.command." buttons {"OK"} default button "OK" with icon stop'
+  exit 1
+fi
+
+if /usr/bin/curl --silent --fail --max-time 1 http://127.0.0.1:8765/health >/dev/null 2>&1; then
+  exit 0
+fi
+
+COMMAND="cd $(printf '%q' "$FON_APP") && exec $(printf '%q' "$FON_PYTHON") scripts/run_service.py"
+/usr/bin/osascript - "$COMMAND" <<'APPLESCRIPT'
+on run argv
+  tell application "Terminal"
+    activate
+    do script item 1 of argv
+  end tell
+end run
+APPLESCRIPT

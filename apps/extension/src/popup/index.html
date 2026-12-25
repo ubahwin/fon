@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Фон</title>
+    <link rel="stylesheet" href="./index.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <img src="../assets/icon-64.png" alt="" width="34" height="34" />
+        <h1>Фон <span class="version">v0.2.0</span></h1>
+        <span id="phase" class="badge">Не слушает</span>
+        <div class="page-actions">
+          <button id="settings" class="secondary">Настройки</button>
+        </div>
+      </header>
+
+      <section class="card session-card">
+        <div class="session-grid">
+          <div class="session-info">
+            <p id="tab-title" class="tab-title">Выберите вкладку со встречей</p>
+            <div class="volume-block">
+              <div class="row"><label for="volume">Моя громкость</label><output id="volume-value" for="volume">0%</output></div>
+              <input id="volume" type="range" min="0" max="100" step="1" value="0" />
+            </div>
+          </div>
+          <button id="mic-toggle" class="mic" hidden data-state="unknown" aria-pressed="false" aria-label="Переключить микрофон на вкладке созвона" title="Переключить микрофон на вкладке созвона">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="9" y="2.5" width="6" height="11.5" rx="3" />
+              <path d="M18.5 10.5v.5a6.5 6.5 0 0 1-13 0v-.5" />
+              <path d="M12 17.5v4" />
+              <path class="slash" d="M4 3l16 18" />
+            </svg>
+            <span id="mic-label" class="mic-label">Микрофон</span>
+          </button>
+          <div class="session-actions">
+            <button id="start" class="primary big">Слушать эту вкладку</button>
+            <button id="focus" class="primary big" hidden title="Вернуться во вкладку и включить звук">Открыть созвон</button>
+            <button id="stop" class="danger big" hidden>Остановить</button>
+          </div>
+        </div>
+        <div id="error" class="error" hidden></div>
+        <div class="diagnostics">
+          <span>Аудио <strong id="duration">0:00</strong></span>
+          <span>Получено <strong id="received">0 Б</strong></span>
+          <span>Whisper <strong id="asr">Не подключён</strong></span>
+          <span>LLM <strong id="llm">Не подключена</strong></span>
+          <span id="retention-item" hidden>Текст <strong id="retention" class="warning">Не сохраняется</strong></span>
+        </div>
+        <p id="asr-error" class="hint" hidden></p>
+      </section>
+
+      <div class="workspace">
+        <section id="alert-placeholder" class="card alert-card placeholder">
+          <h2>Пока обращений нет</h2>
+          <p>Когда в созвоне зададут вам вопрос, здесь появятся LLM-выжимка, контекст и действия.</p>
+        </section>
+
+        <section id="alert" class="card alert-card" hidden>
+          <span id="alert-state" class="episode-state"></span>
+          <h2 id="alert-title"></h2>
+          <p id="alert-body" class="alert-body"></p>
+          <div id="alert-context" class="alert-context" hidden></div>
+          <p id="alert-clarifications" class="hint prewrap" hidden></p>
+          <p id="alert-meta" class="hint" hidden></p>
+          <div class="alert-actions">
+            <button id="alert-extend" class="secondary">+10 секунд</button>
+            <button id="alert-dismiss" class="secondary">Скрыть</button>
+          </div>
+          <p id="alert-action-status" class="hint" role="status" hidden></p>
+        </section>
+
+        <section class="card transcript-card">
+          <div class="transcript-heading">Живой транскрипт</div>
+          <p id="transcript-empty" class="hint">Распознанные фразы появятся здесь с таймкодами.</p>
+          <ol id="transcript-list" class="transcript-list"></ol>
+        </section>
+      </div>
+    </main>
+    <script type="module" src="./index.js"></script>
+  </body>
+</html>
